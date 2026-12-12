@@ -30,6 +30,8 @@ jobs:
           python-version: "3.12"
       - name: Import 1,000 Arabic/Russian source records
         run: python tools/import_hadeethenc_story_materials.py
+      - name: Validate imported source material
+        run: python tools/validate.py
       - name: Commit imported source material
         run: |
           git config user.name "github-actions[bot]"
