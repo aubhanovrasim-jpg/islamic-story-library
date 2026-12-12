@@ -47,6 +47,6 @@ for n, line in enumerate(op.read_text(encoding="utf-8").splitlines(), 1):
     if not x.get("text_url", "").startswith("https://raw.githubusercontent.com/OpenITI/"):
         errors.append(f"OpenITI line {n}: unexpected source URL")
 if errors:
-    print("\\n".join(errors))
+    print("\n".join(errors))
     sys.exit(1)
 print(f"OK: {count} Russian story cards, {len(seen)} unique IDs; {op_count} OpenITI source records, {len(op_seen)} unique IDs")
