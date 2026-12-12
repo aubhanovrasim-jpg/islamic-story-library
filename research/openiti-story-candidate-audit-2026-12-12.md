@@ -2,11 +2,15 @@
 
 ## Scope and method
 
-A dry-run was performed against 14 additional Arabic OpenITI texts newly registered for the Stories topic. The same extraction rules as the bot were applied: OpenITI heading/page parsing, Arabic-only content, narrative-opening filter, minimum passage length, explicit-content exclusion, and the bot's 1,200-character safe excerpt boundary. The counts below are candidate fragments, not translated or approved posts.
+A dry-run was performed against the Arabic OpenITI texts registered for the Stories topic. The same extraction rules as the bot were applied: OpenITI heading/page parsing, Arabic-only content, narrative-opening filter, minimum passage length, explicit-content exclusion, and the bot's 1,200-character safe excerpt boundary. Counts below are candidate fragments, not translated or approved posts.
 
-The six original runtime sources had previously yielded 163 candidate fragments in an earlier dry-run. Combining those earlier counts with this run gives 2,533 candidate fragments across 20 audited works. Eight other runtime sources have not yet had a full dry-run.
+The first audit covered 20 works and yielded 2,533 candidate fragments (including the earlier 163 candidates from the original six works). A further audit checked 12 additional raw OpenITI texts. Ten produced candidates; two produced none under the current extractor and were excluded from runtime rotation. The 10 productive works yielded 951 more candidate fragments.
 
-## Additional works audited
+**Combined audited total: 3,484 candidate fragments across 30 productive works.**
+
+## Earlier audited works
+
+The previous audit included these 14 additional works:
 
 | Work | Candidate fragments |
 |---|---:|
@@ -26,21 +30,38 @@ The six original runtime sources had previously yielded 163 candidate fragments 
 | ذيل تاريخ بغداد — Зейль тарих Багдад (Ибн ан-Наджжар) | 180 |
 | **Total, additional works** | **2,370** |
 
-## Runtime selection
+## Newly audited OpenITI works
 
-Four zero-yield works were removed from the bot's runtime rotation to avoid repeated downloads that cannot currently produce a candidate:
-- Сират Умар ибн Абд аль-Азиз
-- Аль-Му‘ин фи табакат аль-мухаддисин
-- Такйид аль-‘ильм
-- Му‘джам аш-шуюх
+The following 12 raw text URLs were fetched successfully and passed through the current extractor. The two zero-yield texts were not kept in the bot's runtime source rotation.
 
-They remain documented in the research catalogue. They can be reconsidered after the extractor supports their structure.
+| Work | Author | Candidate fragments |
+|---|---|---:|
+| تاريخ المدينة — Тарих аль-Мадина | Умар ибн Шабба | 115 |
+| أخبار مكة — Ахбар Макка | Аль-Азраки | 1 |
+| عيون الأثر — Уюн аль-асар | Ибн Саййид ан-Нас | 286 |
+| الشفا — Аш-Шифа | Кади Ийяд | 117 |
+| دلائل النبوة — Даляиль ан-нубувва | Абу Ну‘айм аль-Исфахани | 85 |
+| الدرر في اختصار المغازي والسير — Ад-Дурар | Ибн Абд аль-Барр | 59 |
+| دلائل النبوة — Даляиль ан-нубувва | Аль-Байхаки | 2 |
+| دلائل النبوة — Даляиль ан-нубувва | Аль-Мустагфири | 8 |
+| الدرة الثمينة في أخبار المدينة — Ад-Дурра ас-самина | Ибн ан-Наджжар | 102 |
+| الطبقات السنية في تراجم الحنفية — Ат-Табакат ас-суннийя | Такы ад-Дин аль-Газзи | 176 |
+| **Total, productive new works** | | **951** |
+
+Two fetched texts yielded zero candidates under the current narrative-opening filter and were excluded from runtime rotation:
+- دلائل النبوة — Каввам ас-Сунна аль-Исфахани.
+- الزهد — Абдуллах ибн аль-Мубарак.
+
+## Runtime selection and publication rules
+
+- A candidate fragment is not yet a post.
+- The bot translates OpenITI fragments when selected; a failed translation does not create a publication.
+- HadeethEnc material uses its existing Russian translation and is kept separate from OpenITI machine-translated historical fragments.
+- Every candidate still needs translation quality review, duplicate checks, and source/page attribution.
+- Historical and biographical reports must not be presented as authenticated hadith unless their transmission is separately verified.
+- A single post is kept within Telegram's message limit; oversized passages are rejected rather than silently cut.
+- No posts were sent to a Telegram channel by this audit.
 
 ## Important limitations
 
-- A candidate fragment is not yet a post.
-- Every candidate still needs translation, quality review, duplicate checks, and a source/page attribution check.
-- Historical and biographical reports must not be presented as authenticated hadith unless their transmission is separately verified.
-- The 2,533 combined figure includes the earlier 163-candidate result for the original six books; those six were not re-fetched in this audit.
-- Eight additional runtime works remain unaudited, so the total may change.
-- No posts were sent to a Telegram channel by this audit.
+The combined 3,484 figure is an extraction-candidate count, not a count of ready-to-publish posts. Some fragments may be incomplete, repeated across works, or unsuitable after translation review. The number of usable posts will be lower after those checks. The current audit does not certify the historical authenticity of literary or biographical reports.
