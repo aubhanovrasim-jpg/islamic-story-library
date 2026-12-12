@@ -35,7 +35,21 @@
         "many"
       ],
       "access": "API/downloads",
-      "license_note": "Preserve source, version and attribution; obey no-change and republication conditions; verify current terms."
+      "license_note": "Preserve source, version and attribution; obey no-change and republication conditions; verify current terms.",
+      "api_base": "https://hadeethenc.com/api/v1",
+      "russian_language_code": "ru",
+      "arabic_language_code": "ar",
+      "api_authentication": "none documented",
+      "endpoints": [
+        "/languages",
+        "/categories/list/?language=ru",
+        "/hadeeths/list/?language=ru&category_id={id}&page={page}&per_page={per_page}",
+        "/hadeeths/one/?id={id}&language=ar",
+        "/hadeeths/one/?id={id}&language=ru"
+      ],
+      "coverage_note": "Official API documentation confirms Arabic and Russian language availability. Categories include Seerah and History, Prophets, Companions and Prophetic characteristics.",
+      "reuse_terms": "Republish translations unchanged; clearly attribute HadeethEnc.com; include dataset version; retain version metadata; update from latest source version; do not show inappropriate advertising.",
+      "bulk_import_script": "tools/sync_hadeethenc.py"
     },
     {
       "id": "islamhouse",
