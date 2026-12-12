@@ -1,0 +1,146 @@
+{
+  "updated": "2026-12-12",
+  "policy": "Only ingest materials with clear source attribution and compatible reuse terms. Russian language availability must be checked per dataset and per item. Do not assume an API is free or open-license merely because it is publicly reachable.",
+  "sources": [
+    {
+      "id": "quran",
+      "name": "Quran text",
+      "url": "https://tanzil.net/",
+      "type": "primary_text",
+      "languages": [
+        "ar"
+      ],
+      "access": "download/API options",
+      "license_note": "Follow Tanzil terms exactly; preserve text and attribution; do not alter Quran text."
+    },
+    {
+      "id": "quranenc",
+      "name": "QuranEnc",
+      "url": "https://quranenc.com/",
+      "type": "translations_and_tafsir",
+      "languages": [
+        "ru",
+        "many"
+      ],
+      "access": "public API",
+      "license_note": "Translation-specific republication conditions apply; preserve text, publisher, version and attribution; verify each translation before storing."
+    },
+    {
+      "id": "hadeethenc",
+      "name": "HadeethEnc",
+      "url": "https://hadeethenc.com/",
+      "type": "hadith_translations_and_explanations",
+      "languages": [
+        "ru",
+        "many"
+      ],
+      "access": "API/downloads",
+      "license_note": "Preserve source, version and attribution; obey no-change and republication conditions; verify current terms."
+    },
+    {
+      "id": "islamhouse",
+      "name": "IslamHouse",
+      "url": "https://islamhouse.com/",
+      "type": "books_articles_audio_video",
+      "languages": [
+        "ru",
+        "many"
+      ],
+      "access": "API and public resources",
+      "license_note": "Check item-level terms and required attribution before redistribution."
+    },
+    {
+      "id": "openiti",
+      "name": "OpenITI",
+      "url": "https://openiti.org/",
+      "type": "classical_arabic_corpus",
+      "languages": [
+        "ar"
+      ],
+      "access": "GitHub/Zenodo",
+      "license_note": "Corpus documentation indicates CC BY-NC-SA 4.0; verify individual source digitization and attribution; non-commercial share-alike obligations apply."
+    },
+    {
+      "id": "sunnahcom",
+      "name": "Sunnah.com API",
+      "url": "https://github.com/sunnah-com/api",
+      "type": "hadith_api",
+      "languages": [
+        "ar",
+        "en"
+      ],
+      "access": "API key request",
+      "license_note": "API key required; obtain written permission and check translation rights before storing or redistributing translations."
+    },
+    {
+      "id": "hadith_api",
+      "name": "Hadith API dataset",
+      "url": "https://github.com/fawazahmed0/hadith-api",
+      "type": "hadith_dataset",
+      "languages": [
+        "ar",
+        "en",
+        "ru_some"
+      ],
+      "access": "public GitHub dataset",
+      "license_note": "Inspect each translation and upstream rights; public availability does not make copyrighted translations reusable."
+    },
+    {
+      "id": "islamic_network",
+      "name": "Islamic Network",
+      "url": "https://islamic.network/",
+      "type": "islamic_apis",
+      "languages": [
+        "varies"
+      ],
+      "access": "public API",
+      "license_note": "Check endpoint coverage, rate limits, language availability and content license."
+    },
+    {
+      "id": "thehouseofislam",
+      "name": "The House of Islam Developers",
+      "url": "https://developers.thehouseofislam.com/",
+      "type": "datasets_and_api",
+      "languages": [
+        "varies"
+      ],
+      "access": "datasets/API key for live API",
+      "license_note": "Check each dataset's status, source and license."
+    },
+    {
+      "id": "sunnahsource",
+      "name": "SunnahSource",
+      "url": "https://sunnahsource.org/",
+      "type": "islamic_content_api",
+      "languages": [
+        "ru_claimed",
+        "varies"
+      ],
+      "access": "application/API key; pricing varies",
+      "license_note": "Do not treat all endpoints as free; confirm plan, Russian coverage and rights with provider."
+    },
+    {
+      "id": "ummahapi",
+      "name": "UmmahAPI",
+      "url": "https://ummahapi.com/",
+      "type": "islamic_content_api",
+      "languages": [
+        "varies"
+      ],
+      "access": "public API/key may improve limits",
+      "license_note": "Verify endpoint availability, quotas, source provenance and reuse terms."
+    },
+    {
+      "id": "quran_foundation",
+      "name": "Quran Foundation API",
+      "url": "https://api-docs.quran.com/",
+      "type": "quran_content_api",
+      "languages": [
+        "many",
+        "Russian coverage varies"
+      ],
+      "access": "OAuth2 credentials",
+      "license_note": "Legacy unauthenticated API deprecated 2026-12-01; use new Content API and verify current translation catalog. Russian word-by-word resource has been removed."
+    }
+  ]
+}
