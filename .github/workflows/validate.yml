@@ -4,6 +4,8 @@ on:
   push:
     paths:
       - "library/**"
+      - "openiti/**"
+      - "tools/fetch_openiti_texts.py"
       - "tools/validate.py"
       - ".github/workflows/validate.yml"
   pull_request:
