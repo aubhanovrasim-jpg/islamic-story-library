@@ -88,7 +88,7 @@ print(f"OK: {count} Russian story cards; {hadeeth_count} HadeethEnc source recor
 # Validate imported HadeethEnc source records and historical/Companion candidates.
 for rel, min_count in (
     ("library/hadeethenc_ru.jsonl", 1000),
-    ("library/historical_hadith_candidates_ru.jsonl", 1),
+    ("library/historical_hadith_candidates_ru.jsonl", 300),
 ):
     path = pathlib.Path(__file__).resolve().parents[1] / rel
     imported_seen = set()
