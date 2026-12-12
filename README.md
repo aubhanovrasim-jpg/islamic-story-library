@@ -27,6 +27,8 @@
 - `library/stories.jsonl` — начальный корпус проверяемых карточек.
 - `library/schema.json` — схема одной записи.
 - `sources/registry.json` — реестр источников, API и лицензий.
+- `tools/sync_hadeethenc.py` — массовый импорт арабского оригинала и русского перевода хадисов из официального HadeethEnc API.
+- `tools/sync_quranenc.py` — получение арабского текста аятов и выбранного русского перевода из QuranEnc.
 - `tools/validate.py` — локальная проверка структуры и обязательных полей.
 - `research/ingestion-plan.md` — порядок безопасного расширения корпуса.
 
