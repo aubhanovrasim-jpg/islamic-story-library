@@ -72,7 +72,129 @@
         "ar"
       ],
       "access": "GitHub/Zenodo",
-      "license_note": "Corpus documentation indicates CC BY-NC-SA 4.0; verify individual source digitization and attribution; non-commercial share-alike obligations apply."
+      "license_note": "Corpus documentation indicates CC BY-NC-SA 4.0; verify individual source digitization and attribution; non-commercial share-alike obligations apply.",
+      "curated_story_works": [
+        {
+          "uri": "0694MuhibbDinTabari.RiyadNadira",
+          "title": "Ар-Рияд ан-надира",
+          "author": "Мухибб ад-Дин ат-Табари",
+          "use": "Биографии и достоинства десяти сподвижников",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0700AH/master/data/0694MuhibbDinTabari/0694MuhibbDinTabari.RiyadNadira/0694MuhibbDinTabari.RiyadNadira.Shamela0008657-ara1.completed",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0597IbnJawzi.QussasWaMudhakkirin",
+          "title": "Аль-Куссас ва-ль-музаккирин",
+          "author": "Ибн аль-Джаузи",
+          "use": "Рассказы проповедников и назидательные истории",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0600AH/master/data/0597IbnJawzi/0597IbnJawzi.QussasWaMudhakkirin/0597IbnJawzi.QussasWaMudhakkirin.JK005003-ara1",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0463KhatibBaghdadi.Bukhala",
+          "title": "Аль-Бухаля",
+          "author": "Аль-Хатиб аль-Багдади",
+          "use": "Исторические анекдоты о скупости",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0463KhatibBaghdadi/0463KhatibBaghdadi.Bukhala/0463KhatibBaghdadi.Bukhala.Shamela0021475-ara1",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0214IbnCabdHakamMisri.SiratCumarIbnCabdCaziz",
+          "title": "Сират Умар ибн Абд аль-Азиз",
+          "author": "Ибн Абд аль-Хакам",
+          "use": "Жизнеописание халифа Умара ибн Абд аль-Азиза",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0225AH/master/data/0214IbnCabdHakamMisri/0214IbnCabdHakamMisri.SiratCumarIbnCabdCaziz/0214IbnCabdHakamMisri.SiratCumarIbnCabdCaziz.Shamela0006656-ara1.mARkdown",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0698IbnFaraGhassani.NuzhatAbsar",
+          "title": "Нузхат аль-абсар",
+          "author": "Ибн аль-Фарра аль-Гассани",
+          "use": "Истории о сподвижниках-ансарах",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0700AH/master/data/0698IbnFaraGhassani/0698IbnFaraGhassani.NuzhatAbsar/0698IbnFaraGhassani.NuzhatAbsar.ShamAY0033595-ara1",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0333AbuCarabTamimi.TabaqatCulama",
+          "title": "Табакат уляма Ифрикии",
+          "author": "Абу аль-Араб ат-Тамими",
+          "use": "Биографии ранних учёных Ифрикии",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0350AH/master/data/0333AbuCarabTamimi/0333AbuCarabTamimi.TabaqatCulama/0333AbuCarabTamimi.TabaqatCulama.Shamela0013079-ara1.completed",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0748Dhahabi.MucinFiTabaqatMuhaddithin",
+          "title": "Аль-Му‘ин фи табакат аль-мухаддисин",
+          "author": "Аз-Захаби",
+          "use": "Биографии хадисоведов",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0750AH/master/data/0748Dhahabi/0748Dhahabi.MucinFiTabaqatMuhaddithin/0748Dhahabi.MucinFiTabaqatMuhaddithin.JK000658-ara1.mARkdown",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0463KhatibBaghdadi.TaqyidCilm",
+          "title": "Такйид аль-‘ильм",
+          "author": "Аль-Хатиб аль-Багдади",
+          "use": "Истории о сохранении и передаче знаний",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0475AH/master/data/0463KhatibBaghdadi/0463KhatibBaghdadi.TaqyidCilm/0463KhatibBaghdadi.TaqyidCilm.JK000627-ara1",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0402MuhammadSaydawi.MucjamShuyukh",
+          "title": "Му‘джам аш-шуюх",
+          "author": "Мухаммад ас-Сайдави",
+          "use": "Биографические заметки об учителях",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0402MuhammadSaydawi/0402MuhammadSaydawi.MucjamShuyukh/0402MuhammadSaydawi.MucjamShuyukh.JK000667-ara1",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        },
+        {
+          "uri": "0405HakimNaysaburi.FadailFatima",
+          "title": "Фадаиль Фатима аз-Захра",
+          "author": "Аль-Хаким ан-Найсабури",
+          "use": "Сообщения о Фатиме аз-Захра",
+          "text_url": "https://raw.githubusercontent.com/OpenITI/0425AH/master/data/0405HakimNaysaburi/0405HakimNaysaburi.FadailFatima/0405HakimNaysaburi.FadailFatima.ShamAY0033603-ara1",
+          "language": "ar",
+          "translation_status": "not_yet_translated",
+          "editorial_status": "source_only_not_ready_for_publication",
+          "license": "CC BY-NC-SA 4.0; verify underlying edition",
+          "note": "Arabic source only. Extract, translate, verify each narrative and page attribution before publication. Do not classify automatically as sahih hadith."
+        }
+      ]
     },
     {
       "id": "sunnahcom",
