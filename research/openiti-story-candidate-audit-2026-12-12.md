@@ -4,9 +4,9 @@
 
 A dry-run was performed against the Arabic OpenITI texts registered for the Stories topic. The same extraction rules as the bot were applied: OpenITI heading/page parsing, Arabic-only content, narrative-opening filter, minimum passage length, explicit-content exclusion, and the bot's 1,200-character safe excerpt boundary. Counts below are candidate fragments, not translated or approved posts.
 
-The first audit covered 20 works and yielded 2,533 candidate fragments (including the earlier 163 candidates from the original six works). A further audit checked 12 additional raw OpenITI texts. Ten produced candidates; two produced none under the current extractor and were excluded from runtime rotation. The 10 productive works yielded 951 more candidate fragments.
+The first audit covered 20 works (16 with candidates and four with zero yield) and yielded 2,533 candidate fragments (including the earlier 163 candidates from the original six works). A further audit checked 12 additional raw OpenITI texts. Ten produced candidates; two produced none under the current extractor and were excluded from runtime rotation. The 10 productive works yielded 951 more candidate fragments.
 
-**Combined audited total: 3,484 candidate fragments across 30 productive works.**
+**Combined audited total: 3,484 candidate fragments across 30 audited works (26 yielded candidates; four yielded zero).**
 
 ## Earlier audited works
 
