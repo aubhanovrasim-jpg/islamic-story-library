@@ -26,6 +26,39 @@ for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
 if errors:
     print("\n".join(errors))
     sys.exit(1)
+
+# Validate the separately stored Arabic/Russian HadeethEnc source corpus.
+hp = pathlib.Path(__file__).resolve().parents[1] / "library" / "hadeethenc_ru.jsonl"
+hadeeth_seen = set()
+hadeeth_count = 0
+if not hp.exists():
+    errors.append("HadeethEnc source file is missing")
+else:
+    for n, line in enumerate(hp.read_text(encoding="utf-8").splitlines(), 1):
+        if not line.strip():
+            continue
+        hadeeth_count += 1
+        try:
+            x = json.loads(line)
+        except Exception as e:
+            errors.append(f"HadeethEnc line {n}: invalid JSON: {e}")
+            continue
+        for k in ("id", "hadeethenc_id", "arabic_original", "russian_translation",
+                  "publisher", "source_url", "dataset_version", "editorial_status",
+                  "publication_status"):
+            if not x.get(k):
+                errors.append(f"HadeethEnc line {n}: missing {k}")
+        if x.get("id") in hadeeth_seen:
+            errors.append(f"HadeethEnc line {n}: duplicate id {x.get('id')}")
+        hadeeth_seen.add(x.get("id"))
+        if x.get("publication_status") != "test_only_not_for_auto_publication":
+            errors.append(f"HadeethEnc line {n}: record is not publication-blocked")
+    if hadeeth_count != 1000:
+        errors.append(f"HadeethEnc expected exactly 1000 records, got {hadeeth_count}")
+
+if errors:
+    print("\n".join(errors))
+    sys.exit(1)
 op = pathlib.Path(__file__).resolve().parents[1] / "openiti" / "catalog.jsonl"
 op_seen = set()
 op_count = 0
@@ -49,7 +82,7 @@ for n, line in enumerate(op.read_text(encoding="utf-8").splitlines(), 1):
 if errors:
     print("\n".join(errors))
     sys.exit(1)
-print(f"OK: {count} Russian story cards, {len(seen)} unique IDs; {op_count} OpenITI source records, {len(op_seen)} unique IDs")
+print(f"OK: {count} Russian story cards; {hadeeth_count} HadeethEnc source records; {op_count} OpenITI source records, unique IDs verified")
 
 
 # Validate imported HadeethEnc source records and historical/Companion candidates.
