@@ -1,118 +1,107 @@
 #!/usr/bin/env python3
-import json, pathlib, sys
-p = pathlib.Path(__file__).resolve().parents[1] / "library" / "stories.jsonl"
-seen = set()
+import json
+import pathlib
+import sys
+
+ROOT = pathlib.Path(__file__).resolve().parents[1]
 errors = []
-count = 0
-for n, line in enumerate(p.read_text(encoding="utf-8").splitlines(), 1):
-    if not line.strip():
-        continue
-    count += 1
-    try:
-        x = json.loads(line)
-    except Exception as e:
-        errors.append(f"line {n}: invalid JSON: {e}")
-        continue
-    for k in ("id","title_ru","language","kind","summary_ru","primary_references","source_class","reliability","editorial_status","publication_status"):
-        if not x.get(k):
-            errors.append(f"line {n}: missing {k}")
-    if x.get("id") in seen:
-        errors.append(f"line {n}: duplicate id {x.get('id')}")
-    seen.add(x.get("id"))
-    if x.get("language") != "ru":
-        errors.append(f"line {n}: expected Russian language")
-    if not x.get("primary_references"):
-        errors.append(f"line {n}: no primary references")
-if errors:
-    print("\n".join(errors))
-    sys.exit(1)
 
-# Validate the separately stored Arabic/Russian HadeethEnc source corpus.
-hp = pathlib.Path(__file__).resolve().parents[1] / "library" / "hadeethenc_ru.jsonl"
-hadeeth_seen = set()
-hadeeth_count = 0
-if not hp.exists():
-    errors.append("HadeethEnc source file is missing")
-else:
-    for n, line in enumerate(hp.read_text(encoding="utf-8").splitlines(), 1):
+
+def read_jsonl(path, label, required, expected_count=None, minimum_count=None,
+               blocked_status=None):
+    seen = set()
+    count = 0
+    if not path.exists():
+        errors.append(f"{label}: file is missing")
+        return count
+    for line_no, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
         if not line.strip():
             continue
-        hadeeth_count += 1
+        count += 1
         try:
-            x = json.loads(line)
-        except Exception as e:
-            errors.append(f"HadeethEnc line {n}: invalid JSON: {e}")
+            item = json.loads(line)
+        except Exception as exc:
+            errors.append(f"{label} line {line_no}: invalid JSON: {exc}")
             continue
-        for k in ("id", "hadeethenc_id", "arabic_original", "russian_translation",
-                  "publisher", "source_url", "dataset_version", "editorial_status",
-                  "publication_status"):
-            if not x.get(k):
-                errors.append(f"HadeethEnc line {n}: missing {k}")
-        if x.get("id") in hadeeth_seen:
-            errors.append(f"HadeethEnc line {n}: duplicate id {x.get('id')}")
-        hadeeth_seen.add(x.get("id"))
-        if x.get("publication_status") != "test_only_not_for_auto_publication":
-            errors.append(f"HadeethEnc line {n}: record is not publication-blocked")
-    if hadeeth_count != 1000:
-        errors.append(f"HadeethEnc expected exactly 1000 records, got {hadeeth_count}")
+        for key in required:
+            if not item.get(key):
+                errors.append(f"{label} line {line_no}: missing {key}")
+        item_id = item.get("id")
+        if item_id in seen:
+            errors.append(f"{label} line {line_no}: duplicate id {item_id}")
+        seen.add(item_id)
+        if blocked_status and item.get("publication_status") != blocked_status:
+            errors.append(f"{label} line {line_no}: publication is not blocked")
+        if "arabic_original" in item and not str(item.get("arabic_original", "")).strip():
+            errors.append(f"{label} line {line_no}: empty Arabic original")
+        if "russian_translation" in item and not str(item.get("russian_translation", "")).strip():
+            errors.append(f"{label} line {line_no}: empty Russian translation")
+    if expected_count is not None and count != expected_count:
+        errors.append(f"{label}: expected exactly {expected_count} records, got {count}")
+    if minimum_count is not None and count < minimum_count:
+        errors.append(f"{label}: expected at least {minimum_count} records, got {count}")
+    print(f"{label}: {count} records, {len(seen)} unique IDs")
+    return count
 
-if errors:
-    print("\n".join(errors))
-    sys.exit(1)
-op = pathlib.Path(__file__).resolve().parents[1] / "openiti" / "catalog.jsonl"
-op_seen = set()
-op_count = 0
-for n, line in enumerate(op.read_text(encoding="utf-8").splitlines(), 1):
+
+story_count = read_jsonl(
+    ROOT / "library" / "stories.jsonl",
+    "Russian story cards",
+    ("id", "title_ru", "language", "kind", "summary_ru", "primary_references",
+     "source_class", "reliability", "editorial_status", "publication_status"),
+)
+# Every editorial story card must remain Russian and have at least one reference.
+for line_no, line in enumerate((ROOT / "library" / "stories.jsonl").read_text(encoding="utf-8").splitlines(), 1):
     if not line.strip():
         continue
-    op_count += 1
     try:
-        x = json.loads(line)
-    except Exception as e:
-        errors.append(f"OpenITI line {n}: invalid JSON: {e}")
+        item = json.loads(line)
+    except Exception:
         continue
-    for k in ("id", "openiti_book_uri", "openiti_version_uri", "title_ar", "author_latin", "text_url", "license"):
-        if not x.get(k):
-            errors.append(f"OpenITI line {n}: missing {k}")
-    if x.get("id") in op_seen:
-        errors.append(f"OpenITI line {n}: duplicate id {x.get('id')}")
-    op_seen.add(x.get("id"))
-    if not x.get("text_url", "").startswith("https://raw.githubusercontent.com/OpenITI/"):
-        errors.append(f"OpenITI line {n}: unexpected source URL")
-if errors:
-    print("\n".join(errors))
-    sys.exit(1)
-print(f"OK: {count} Russian story cards; {hadeeth_count} HadeethEnc source records; {op_count} OpenITI source records, unique IDs verified")
+    if item.get("language") != "ru":
+        errors.append(f"Russian story cards line {line_no}: expected language=ru")
+    if not item.get("primary_references"):
+        errors.append(f"Russian story cards line {line_no}: no primary references")
 
+hadeeth_count = read_jsonl(
+    ROOT / "library" / "hadeethenc_ru.jsonl",
+    "HadeethEnc Arabic/Russian source records",
+    ("id", "hadeethenc_id", "arabic_original", "russian_translation", "publisher",
+     "source_url", "dataset_version", "editorial_status", "publication_status"),
+    expected_count=1000,
+    blocked_status="test_only_not_for_auto_publication",
+)
 
-# Validate imported HadeethEnc source records and historical/Companion candidates.
-for rel, min_count in (
-    ("library/hadeethenc_ru.jsonl", 1000),
-    ("library/historical_hadith_candidates_ru.jsonl", 300),
-):
-    path = pathlib.Path(__file__).resolve().parents[1] / rel
-    imported_seen = set()
-    imported_count = 0
-    for n, line in enumerate(path.read_text(encoding="utf-8").splitlines(), 1):
-        if not line.strip():
-            continue
-        imported_count += 1
-        try:
-            x = json.loads(line)
-        except Exception as e:
-            errors.append(f"{rel} line {n}: invalid JSON: {e}")
-            continue
-        for key in ("id", "hadeethenc_id", "arabic_original", "russian_translation", "publisher", "source_url", "dataset_version"):
-            if not x.get(key):
-                errors.append(f"{rel} line {n}: missing {key}")
-        if x.get("id") in imported_seen:
-            errors.append(f"{rel} line {n}: duplicate id {x.get('id')}")
-        imported_seen.add(x.get("id"))
-        if not x.get("arabic_original", "").strip() or not x.get("russian_translation", "").strip():
-            errors.append(f"{rel} line {n}: missing Arabic original or Russian translation")
-    if imported_count < min_count:
-        errors.append(f"{rel}: expected at least {min_count} records, found {imported_count}")
-    print(f"{rel}: {imported_count} records, {len(imported_seen)} unique IDs")
+historical_count = read_jsonl(
+    ROOT / "library" / "historical_hadith_candidates_ru.jsonl",
+    "Historical/Companion candidates",
+    ("id", "hadeethenc_id", "arabic_original", "russian_translation", "publisher",
+     "source_url", "dataset_version", "editorial_status", "publication_status"),
+    minimum_count=300,
+    blocked_status="blocked_not_for_auto_publication",
+)
+
+openiti_count = read_jsonl(
+    ROOT / "openiti" / "catalog.jsonl",
+    "OpenITI source records",
+    ("id", "openiti_book_uri", "openiti_version_uri", "title_ar",
+     "author_latin", "text_url", "license"),
+)
+for line_no, line in enumerate((ROOT / "openiti" / "catalog.jsonl").read_text(encoding="utf-8").splitlines(), 1):
+    if not line.strip():
+        continue
+    try:
+        item = json.loads(line)
+    except Exception:
+        continue
+    if not str(item.get("text_url", "")).startswith("https://raw.githubusercontent.com/OpenITI/"):
+        errors.append(f"OpenITI source records line {line_no}: unexpected source URL")
+
 if errors:
     print("\\n".join(errors))
     sys.exit(1)
+
+print(
+    f"OK: {story_count} Russian story cards; {hadeeth_count} HadeethEnc records; "
+    f"{historical_count} historical/Companion candidates; {openiti_count} OpenITI records."
+)
