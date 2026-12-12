@@ -1,6 +1,10 @@
 name: Import 1000 Russian-Arabic HadeethEnc records
 
 on:
+  push:
+    paths:
+      - ".github/workflows/import_hadeethenc.yml"
+      - "tools/sync_hadeethenc.py"
   workflow_dispatch:
   schedule:
     - cron: "17 4 * * 1"
