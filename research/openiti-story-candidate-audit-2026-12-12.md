@@ -6,7 +6,7 @@ A dry-run was performed against the Arabic OpenITI texts registered for the Stor
 
 The first audit covered 20 works (16 with candidates and four with zero yield) and yielded 2,533 candidate fragments (including the earlier 163 candidates from the original six works). A further audit checked 12 additional raw OpenITI texts. Ten produced candidates; two produced none under the current extractor and were excluded from runtime rotation. The 10 productive works yielded 951 more candidate fragments.
 
-**Combined audited total: 3,484 candidate fragments across 30 audited works (26 yielded candidates; four yielded zero).**
+**Combined audited total: 3,484 candidate fragments across 32 audited works (26 yielded candidates; six yielded zero).**
 
 ## Earlier audited works
 
