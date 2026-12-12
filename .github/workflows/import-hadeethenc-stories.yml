@@ -7,6 +7,8 @@ on:
       - "tools/import_hadeethenc_story_materials.py"
       - ".github/workflows/import-hadeethenc-stories.yml"
   workflow_dispatch:
+  schedule:
+    - cron: "17 4 * * 1"
 
 permissions:
   contents: write
