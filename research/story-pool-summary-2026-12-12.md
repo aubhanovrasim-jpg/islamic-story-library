@@ -2,7 +2,7 @@
 
 ## Current measured pool
 
-- OpenITI: **3,484 extracted candidate fragments** across 30 audited works; 26 works yielded at least one candidate and four yielded none.
+- OpenITI: **3,484 extracted candidate fragments** across 32 audited works; 26 works yielded at least one candidate and six yielded none.
 - HadeethEnc Russian catalogue: **275 unique accepted candidates** after category, Arabic grading, attribution, and one-message size checks. The source file contains 1,000 records in total.
 - Combined measured pool: **3,759 candidate entries** (3,484 OpenITI + 275 HadeethEnc).
 
